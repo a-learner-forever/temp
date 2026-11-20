@@ -1,0 +1,122 @@
+
+import pygame
+
+pygame.init()
+
+# Create screen
+screen = pygame.display.set_mode((800, 500))
+pygame.display.set_caption("My First Space Game")
+
+# Load images
+background = pygame.image.load("pygame/background.jpg")
+player = pygame.image.load("pygame/player.png")
+enemy = pygame.image.load("pygame/enemy.png")
+bullet = pygame.image.load("pygame/bullet.png")
+
+# Resize images
+background = pygame.transform.scale(background, (800, 500))
+player = pygame.transform.scale(player, (150, 100))
+enemy = pygame.transform.scale(enemy, (70, 70))
+bullet = pygame.transform.scale(bullet, (30, 50))
+
+# Player position
+x = 340
+y = 390
+player_speed = 5
+
+# Enemy position
+ex = 100
+ey = 50
+enemy_speed = 1
+
+# Bullet position
+bx = 0
+by = 0
+bullet_speed = 4
+
+shoot = False
+
+# Score
+score = 0
+font = pygame.font.Font(None, 40)
+
+running = True
+
+clock = pygame.time.Clock()
+
+while running:
+
+    screen.blit(background, (0, 0))
+
+    # Events
+    for event in pygame.event.get():
+
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.KEYDOWN:
+
+            if event.key == pygame.K_SPACE:
+
+                bx = x + 48
+                by = y
+
+                shoot = True
+
+    # Move player
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_LEFT] and x > 0:
+        x -= player_speed
+
+    if keys[pygame.K_RIGHT] and x < 680:
+        x += player_speed
+
+    # Move enemy slowly
+    ex += enemy_speed
+
+    if ex > 730:
+        ex = 0
+
+    # Move bullet
+    if shoot:
+
+        by -= bullet_speed
+
+        # Check collision
+        player_bullet = pygame.Rect(bx, by, 24, 40)
+        enemy_rect = pygame.Rect(int(ex), ey, 70, 70)
+
+        if player_bullet.colliderect(enemy_rect):
+
+            score += 1
+
+            # Reset enemy position
+            ex = 100
+            ey = 50
+
+            # shoot = False
+
+        # Reset bullet when it leaves screen
+        # if by < 0:
+        #     shoot = False
+
+    # Display player
+    screen.blit(player, (x, y))
+
+    # Display enemy
+    screen.blit(enemy, (int(ex), ey))
+
+    # Display bullet
+    if shoot:
+        screen.blit(bullet, (bx, by))
+
+    # Display score
+    score_text = font.render("Score: " + str(score), True, (255, 255, 255))
+    screen.blit(score_text, (10, 10))
+
+    pygame.display.update()
+
+    clock.tick(60)
+
+pygame.quit()
