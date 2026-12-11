@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dark and Light Mode</title>
+
+    <style>
+        /* Default Light Mode */
+        body {
+            --bg: white;
+            --tint: #f2f2f2;
+            --text: black;
+            --muted: gray;
+            --line: lightgray;
+
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: Arial;
+            margin: 0;
+            transition: 0.3s;
+        }
+
+        /* Dark Mode */
+        body.dark {
+            --bg: #1a1a2e;
+            --tint: #252542;
+            --text: #ffffff;
+            --muted: #cccccc;
+            --line: #55556f;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--tint);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Main Content */
+        .container {
+            background-color: var(--bg);
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        /* Button */
+        button {
+            padding: 12px 25px;
+            background-color: orange;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* Card */
+        .card {
+            background-color: var(--tint);
+            border: 1px solid var(--line);
+            padding: 25px;
+            margin: 30px auto;
+            width: 250px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>My Website</h2>
+
+        <button id="themeBtn" onclick="changeTheme()">
+            Dark
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <h1>Welcome to My Website!</h1>
+
+        <p>
+            This is an example of Light Mode and Dark Mode.
+        </p>
+
+        <div class="card">
+            <h2>About Us</h2>
+
+            <p>
+                We are learning HTML, CSS and JavaScript.
+            </p>
+        </div>
+
+        <button onclick="changeTheme()">
+            Change Theme
+        </button>
+
+    </div>
+
+    <script>
+
+        // Function to change the theme
+        function changeTheme() {
+
+            // Check whether dark class is already present
+            let isDark = document.body.classList.contains('dark');
+
+            // Call applyTheme with the opposite value
+            applyTheme(!isDark);
+
+        }
+
+        // Function to apply the selected theme
+        function applyTheme(dark) {
+
+            document.body.classList.toggle('dark', dark);
+
+            themeBtn.textContent = dark ? 'Light' : 'Dark';
+
+        }
+
+    </script>
+
+</body>
+</html>
