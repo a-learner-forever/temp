@@ -1,0 +1,51 @@
+Geometry manager	Purpose
+
+pack()	                Arranges widgets one after another
+place()	                Positions widgets using exact coordinates
+grid()	                Arranges widgets in rows and columns
+
+
+
+
+
+Important Entry methods
+
+Method	                        Purpose						Example
+.get()	                        Gets the entered value				my_entry.get()
+.insert()			Inserts text at a position			my_entry.insert(0, ""Hello"")
+.delete()			Deletes text					my_entry.delete(0, END)
+.config()			Changes widget properties			my_entry.config(bg=""yellow"")
+.focus()			Sets cursor focus on Entry			my_entry.focus()
+.icursor()			Places cursor at a position			my_entry.icursor(0)
+.index()			Gets cursor position				my_entry.index(INSERT)
+.select_range()			Selects a range of text				my_entry.select_range(0, END)
+.select_clear()			Removes text selection				my_entry.select_clear()
+.xview()			Scrolls horizontally				my_entry.xview(END)
+
+
+Important Text methods
+Method				Purpose						Example
+.get()				Gets the text					my_text.get(""1.0"", END)
+.insert()			Inserts text					my_text.insert(END, ""Hello"")
+.delete()			Deletes text					my_text.delete(""1.0"", END)
+.config()			Changes widget properties			my_text.config(bg=""lightyellow"")
+.focus()			Sets cursor focus				my_text.focus()
+.index()			Gets a text position				my_text.index(INSERT)
+.see()				Scrolls to a particular position		my_text.see(END)
+.mark_set()			Sets a position marker				my_text.mark_set(INSERT, ""1.0"")
+.tag_add()			Applies a tag to selected text			my_text.tag_add(""highlight"", ""1.0"", ""1.5"")
+.tag_config()			Styles tagged text				my_text.tag_config(""highlight"", foreground=""red"")
+.tag_remove()			Removes a tag from a range			my_text.tag_remove(""highlight"", ""1.0"", END)
+
+
+
+Important difference between Entry and Text
+
+
+Operation			Entry				Text
+Get value			get()				get(""1.0"", END)
+Insert at beginning		insert(0, ""Hello"")		insert(""1.0"", ""Hello"")
+Insert at end			insert(END, ""Hello"")		insert(END, ""Hello"")
+Clear everything		delete(0, END)			delete(""1.0"", END)
+Set background			config(bg=""red"")		config(bg=""red"")
+Set font			config(font=(""Arial"", 14))	config(font=(""Arial"", 14))
