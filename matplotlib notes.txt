@@ -1,0 +1,24 @@
+matplotlib notes
+
+Marker	Meaning
+'o'	Circle
+'s'	Square
+'^'	Triangle
+'*'	Star
+'x'	Cross
+'+'	Plus
+
+Value		Appearance
+'solid'		Continuous line
+'dashed'	Dashed line
+'dotted'	Dotted line
+'dashdot'	Dash and dot
+
+Function	Purpose
+plt.plot()	Draw a line graph
+plt.title()	Add graph title
+plt.xlabel()	Name X-axis
+plt.ylabel()	Name Y-axis
+plt.grid()	Show or hide grid lines
+plt.ylim()	Set Y-axis range
+plt.show()	Display the graph
